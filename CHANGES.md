@@ -1,5 +1,11 @@
 # Turbo-Flask change log
 
+**Release 0.9.0** - 2026-12-21
+
+- Upgrade to turbo.js 8.0.23 ([commit](https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask.git/commit/51b0b5d402a026d1622edf333ea0acc9d86ee851))
+- Document new CORS options in Flask-Sock [#10001](https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask.git/issues/10001) ([commit](https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask.git/commit/f656429d9c59b88ad14580de8d426be8f3955924))
+- Add Python 3.15 and PyPy 3.12 to CI ([commit](https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask.git/commit/f115ec83ba168b9bab8e573bd340c0c071f4c3d1))
+
 **Release 0.8.6** - 2025-01-28
 
 - Option to target multiple elements in a turbo stream [#54](https://github.com/miguelgrinberg/turbo-flask/issues/54) ([commit](https://github.com/miguelgrinberg/turbo-flask/commit/70cf12c2e8bcb41b4df061fc033ff9c3be4ba324)) (thanks **thisistheplace**!)
