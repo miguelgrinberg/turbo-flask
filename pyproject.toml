@@ -23,8 +23,12 @@ file = "README.md"
 content-type = "text/markdown"
 
 [project.urls]
-Homepage = "https://github.com/miguelgrinberg/turbo-flask"
-"Bug Tracker" = "https://github.com/miguelgrinberg/turbo-flask/issues"
+Homepage = "https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask"
+Documentation = "https://turbo-flask-py.readthedocs.io/"
+"Source Code" = "https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask"
+"Issue Tracker" = "https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask/issues"
+Changelog = "https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask/src/branch/main/CHANGES.md"
+Funding = "https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask#sponsor-this-project"
 
 [project.optional-dependencies]
 dev = [
