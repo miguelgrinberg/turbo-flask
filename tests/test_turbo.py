@@ -203,22 +203,24 @@ class TestTurbo(unittest.TestCase):
         turbo = turbo_flask.Turbo(app)
         turbo.clients = {'123': [mock.MagicMock()], '456': [mock.MagicMock()]}
 
-        expected_stream = (
+        expected_stream_append = (
             '<turbo-stream action="append" target="bar">'
             '<template>foo</template>'
             '</turbo-stream>'
+        )
+        expected_stream_remove = (
             '<turbo-stream action="remove" target="baz">'
             '<template></template>'
             '</turbo-stream>'
         )
+        expected_stream = expected_stream_append + expected_stream_remove
         turbo.push([turbo.append('foo', 'bar'), turbo.remove('baz')], to='456')
         turbo.clients['123'][0].send.assert_not_called()
         turbo.clients['456'][0].send.assert_called_with(expected_stream)
         turbo.clients['123'][0].reset_mock()
         turbo.clients['456'][0].reset_mock()
-        turbo.push([turbo.append('foo', 'bar'), turbo.remove('baz')],
-                   to=['123'])
-        turbo.clients['123'][0].send.assert_called_with(expected_stream)
+        turbo.push(turbo.append('foo', 'bar'), to=['123'])
+        turbo.clients['123'][0].send.assert_called_with(expected_stream_append)
         turbo.clients['456'][0].send.assert_not_called()
 
     def test_make_stream(self):

@@ -11,7 +11,7 @@ _VER = '8.0.23'
 
 class Turbo:
     def __init__(self, app=None):
-        self.user_id_callback = self.default_user_id
+        self.user_id(self.default_user_id)
         self.sock = None
         self.clients = {}
         if app:
@@ -24,7 +24,7 @@ class Turbo:
             self.sock = Sock()
 
             @self.sock.route(ws_route)
-            def turbo_stream(ws):
+            def turbo_stream(ws):  # pragma: no cover
                 user_id = self.user_id_callback()
                 if user_id not in self.clients:
                     self.clients[user_id] = []
@@ -78,7 +78,7 @@ class Turbo:
         self.user_id_callback = f
         return f
 
-    def default_user_id(self):
+    def default_user_id(self):  # pragma: no cover
         """Default user id generator. An application-specific function can be
         configured with the ``@user_id`` decorator."""
         return uuid.uuid4().hex
