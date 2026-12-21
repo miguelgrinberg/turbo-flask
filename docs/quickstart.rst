@@ -50,12 +50,18 @@ Configuration
 ~~~~~~~~~~~~~
 
 Configuration for this extension is given through the Flask configuration
-object. There is only one configuration variable supported by this extension:
+object. There is only two configuration variables supported by this extension:
 
 - ``TURBO_WEBSOCKET_ROUTE``: The route URL on which the client can connect
   using WebSocket to receive Turbo Stream updates. By default, the
   ``/turbo-stream`` URL is used. If this variable is set to ``None``, the
   WebSocket endpoint is disabled.
+- ``SOCK_SERVER_OPTIONS``: A dictionary with configuration options for the
+  WebSocket endpoint, which is managed by the
+  `Flask-Sock <https://flask-sock.readthedocs.io/>`_ extension. Of particular
+  interest are the ``cors_allowed_origins`` and ``cors_trust_forwarded_headers``
+  options, which control access across origins. With the default configuration,
+  only access from the same origin is allowed.
 
 How to Use
 ~~~~~~~~~~
