@@ -91,7 +91,7 @@ class Turbo:
         return request.headers.get('Turbo-Frame')
 
     def can_stream(self):
-        """Returns ``True`` if the client accepts turbo stream reponses."""
+        """Returns ``True`` if the client accepts turbo stream responses."""
         stream_mimetype = 'text/vnd.turbo-stream.html'
         best = request.accept_mimetypes.best_match([
             stream_mimetype, 'text/html'])

@@ -160,7 +160,7 @@ in the ``to`` argument::
 Deployment
 ~~~~~~~~~~
 
-This extension implementes a WebSocket endpoint. The default location for this
+This extension implements a WebSocket endpoint. The default location for this
 endpoint is ``/turbo-stream``, but this can be changed by setting the
 ``TURBO_WEBSOCKET_ROUTE`` configuration variable.
 
