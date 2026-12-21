@@ -1,18 +1,16 @@
 Quick Start
 -----------
 
-How to Install
-~~~~~~~~~~~~~~
+Installation
+~~~~~~~~~~~~
 
 ::
 
     pip install turbo-flask
 
 
-How to Add to your Project
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Direct initialization::
+Once installed, you can add it to a Flask application. To add using the direct
+initialization method::
 
     from flask import Flask
     from turbo_flask import Turbo
@@ -20,7 +18,7 @@ Direct initialization::
     app = Flask(__name__)
     turbo = Turbo(app)
 
-Factory function initialization::
+To add it when the Flask application uses a Factory function::
 
     from flask import Flask
     from turbo_flask import Turbo
@@ -50,7 +48,7 @@ Configuration
 ~~~~~~~~~~~~~
 
 Configuration for this extension is given through the Flask configuration
-object. There is only two configuration variables supported by this extension:
+object. There is only two configuration variables:
 
 - ``TURBO_WEBSOCKET_ROUTE``: The route URL on which the client can connect
   using WebSocket to receive Turbo Stream updates. By default, the
@@ -63,8 +61,8 @@ object. There is only two configuration variables supported by this extension:
   options, which control access across origins. With the default configuration,
   only access from the same origin is allowed.
 
-How to Use
-~~~~~~~~~~
+Using turbo.js Features
+~~~~~~~~~~~~~~~~~~~~~~~
 
 The Turbo Drive and Turbo Frames features provided by turbo.js do not require
 server side support, so access to these features in your templates is enabled

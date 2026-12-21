@@ -48,3 +48,4 @@ node_modules
 .direnv
 .envrc
 requirements*.txt
+coverage.xml
