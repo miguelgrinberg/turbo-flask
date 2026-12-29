@@ -3,10 +3,9 @@ from flask import request, current_app
 from flask_sock import Sock, ConnectionClosed
 from markupsafe import Markup
 
-
-_CDN = 'https://cdn.jsdelivr.net'
-_PKG = '@hotwired/turbo'
-_VER = '8.0.23'
+_CDN = "https://cdn.jsdelivr.net"
+_PKG = "@hotwired/turbo"
+_VER = "8.0.23"
 
 
 class Turbo:
@@ -18,8 +17,7 @@ class Turbo:
             self.init_app(app)
 
     def init_app(self, app):
-        ws_route = app.config.setdefault('TURBO_WEBSOCKET_ROUTE',
-                                         '/turbo-stream')
+        ws_route = app.config.setdefault("TURBO_WEBSOCKET_ROUTE", "/turbo-stream")
         if ws_route:
             self.sock = Sock()
 
@@ -52,16 +50,15 @@ class Turbo:
                     default version and CDN.
         """
         if url is None:
-            v = ''
+            v = ""
             if version is not None:
-                v = f'@{version}'
-            url = f'{_CDN}/npm/{_PKG}{v}/dist/turbo.es2017-umd.js'
-        ws_route = current_app.config.get('TURBO_WEBSOCKET_ROUTE',
-                                          '/turbo-stream')
+                v = f"@{version}"
+            url = f"{_CDN}/npm/{_PKG}{v}/dist/turbo.es2017-umd.js"
+        ws_route = current_app.config.get("TURBO_WEBSOCKET_ROUTE", "/turbo-stream")
         if ws_route:
-            return Markup(f'''<script src="{url}"></script>
+            return Markup(f"""<script src="{url}"></script>
 <script>Turbo.connectStreamSource(new WebSocket(`ws${{location.protocol.substring(4)}}//${{location.host}}{ws_route}`));</script>
-''')  # noqa: E501
+""")  # noqa: E501
         else:
             return Markup(f'<script type="module" src="{url}"></script>')
 
@@ -84,17 +81,16 @@ class Turbo:
         return uuid.uuid4().hex
 
     def context_processor(self):
-        return {'turbo': self.turbo}
+        return {"turbo": self.turbo}
 
     def requested_frame(self):
         """Returns the target frame the client expects, or ``None``."""
-        return request.headers.get('Turbo-Frame')
+        return request.headers.get("Turbo-Frame")
 
     def can_stream(self):
         """Returns ``True`` if the client accepts turbo stream responses."""
-        stream_mimetype = 'text/vnd.turbo-stream.html'
-        best = request.accept_mimetypes.best_match([
-            stream_mimetype, 'text/html'])
+        stream_mimetype = "text/vnd.turbo-stream.html"
+        best = request.accept_mimetypes.best_match([stream_mimetype, "text/html"])
         return best == stream_mimetype
 
     def can_push(self, to=None):
@@ -110,9 +106,11 @@ class Turbo:
         return to in self.clients
 
     def _make_stream(self, action, content, target, multiple):
-        return (f'<turbo-stream action="{action}" '
-                f'{"targets" if multiple else "target"}="{target}">'
-                f'<template>{content}</template></turbo-stream>')
+        return (
+            f'<turbo-stream action="{action}" '
+            f'{"targets" if multiple else "target"}="{target}">'
+            f"<template>{content}</template></turbo-stream>"
+        )
 
     def append(self, content, target, multiple=False):
         """Create an append stream.
@@ -122,7 +120,7 @@ class Turbo:
         :param multiple: set to ``True`` when ``target`` references multiple
                          elements.
         """
-        return self._make_stream('append', content, target, multiple)
+        return self._make_stream("append", content, target, multiple)
 
     def prepend(self, content, target, multiple=False):
         """Create a prepend stream.
@@ -132,7 +130,7 @@ class Turbo:
         :param multiple: set to ``True`` when ``target`` references multiple
                          elements.
         """
-        return self._make_stream('prepend', content, target, multiple)
+        return self._make_stream("prepend", content, target, multiple)
 
     def replace(self, content, target, multiple=False):
         """Create a replace stream.
@@ -142,7 +140,7 @@ class Turbo:
         :param multiple: set to ``True`` when ``target`` references multiple
                          elements.
         """
-        return self._make_stream('replace', content, target, multiple)
+        return self._make_stream("replace", content, target, multiple)
 
     def update(self, content, target, multiple=False):
         """Create an update stream.
@@ -152,7 +150,7 @@ class Turbo:
         :param multiple: set to ``True`` when ``target`` references multiple
                          elements.
         """
-        return self._make_stream('update', content, target, multiple)
+        return self._make_stream("update", content, target, multiple)
 
     def remove(self, target, multiple=False):
         """Create a remove stream.
@@ -161,7 +159,7 @@ class Turbo:
         :param multiple: set to ``True`` when ``target`` references multiple
                          elements.
         """
-        return self._make_stream('remove', '', target, multiple)
+        return self._make_stream("remove", "", target, multiple)
 
     def after(self, content, target, multiple=False):
         """Create an after stream.
@@ -171,7 +169,7 @@ class Turbo:
         :param multiple: set to ``True`` when ``target`` references multiple
                          elements.
         """
-        return self._make_stream('after', content, target, multiple)
+        return self._make_stream("after", content, target, multiple)
 
     def before(self, content, target, multiple=False):
         """Create an before stream.
@@ -181,7 +179,7 @@ class Turbo:
         :param multiple: set to ``True`` when ``target`` references multiple
                          elements.
         """
-        return self._make_stream('before', content, target, multiple)
+        return self._make_stream("before", content, target, multiple)
 
     def stream(self, stream):
         """Create a turbo stream response.
@@ -190,8 +188,7 @@ class Turbo:
                        ``append()``, ``prepend()``, ``replace()``, ``update()``
                        and ``remove()`` methods.
         """
-        return current_app.response_class(
-            stream, mimetype='text/vnd.turbo-stream.html')
+        return current_app.response_class(stream, mimetype="text/vnd.turbo-stream.html")
 
     def push(self, stream, to=None):
         """Push a turbo stream update over WebSocket to one or more clients.
@@ -205,10 +202,10 @@ class Turbo:
         """
         if to is None:
             to = self.clients.keys()
-        elif not hasattr(to, '__len__') or isinstance(to, str):
+        elif not hasattr(to, "__len__") or isinstance(to, str):
             to = [to]
-        if hasattr(stream, '__len__') and not isinstance(stream, str):
-            stream = ''.join(stream)
+        if hasattr(stream, "__len__") and not isinstance(stream, str):
+            stream = "".join(stream)
         for recipient in to:
             for ws in self.clients[recipient]:
                 try:

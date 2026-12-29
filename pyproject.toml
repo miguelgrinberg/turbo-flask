@@ -51,6 +51,9 @@ where = [
 ]
 namespaces = false
 
+[tool.codespell]
+skip = "./docs/_build/*"
+
 [build-system]
 requires = [
     "setuptools>=61.2",

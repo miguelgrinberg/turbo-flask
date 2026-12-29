@@ -49,3 +49,4 @@ node_modules
 .envrc
 requirements*.txt
 coverage.xml
+_build.log
