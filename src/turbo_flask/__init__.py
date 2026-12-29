@@ -1,1 +1,5 @@
-from turbo_flask.turbo import Turbo  # noqa: F401
+from turbo_flask.turbo import Turbo
+
+__all__ = [
+    "Turbo",
+]

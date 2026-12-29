@@ -1,9 +1,4 @@
-import random
-import re
-import sys
-import threading
-import time
-from flask import Flask, render_template, request, flash
+from flask import Flask, Response, render_template, request, flash
 from turbo_flask import Turbo
 
 app = Flask(__name__)
@@ -12,20 +7,20 @@ turbo = Turbo(app)
 
 
 @app.after_request
-def after_request(response):
+def after_request(response: Response) -> Response:
     # if the response has the turbo-stream content type, then append one more
     # stream with the contents of the alert section of the page
     if response.headers["Content-Type"].startswith("text/vnd.turbo-stream.html"):
-        response.response.append(
+        response.response.append(  # type: ignore[union-attr]
             turbo.update(render_template("alert.html"), "alert").encode()
         )
         if response.content_length:
-            response.content_length += len(response.response[-1])
+            response.content_length += len(response.response[-1])  # type: ignore[index]
     return response
 
 
 @app.route("/", methods=["GET", "POST"])
-def index():
+def index() -> str | Response:
     name_error = ""
     if request.method == "POST":
         name = request.form["name"]

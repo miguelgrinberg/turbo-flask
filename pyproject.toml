@@ -12,7 +12,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 license = "MIT"
-requires-python = ">=3.6"
+requires-python = ">=3.10"
 dependencies = [
     "flask >= 2",
     "flask-sock >= 1.0.0",

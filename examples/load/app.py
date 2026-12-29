@@ -1,5 +1,4 @@
 import random
-import re
 import sys
 import threading
 import time
@@ -11,26 +10,26 @@ turbo = Turbo(app)
 
 
 @app.context_processor
-def inject_load():
+def inject_load() -> dict[str, float]:
     if sys.platform.startswith("linux"):
         with open("/proc/loadavg", "rt") as f:
-            load = f.read().split()[0:3]
+            load = [float(v) for v in f.read().split()[0:3]]
     else:
         load = [int(random.random() * 100) / 100 for _ in range(3)]
     return {"load1": load[0], "load5": load[1], "load15": load[2]}
 
 
 @app.route("/")
-def index():
+def index() -> str:
     return render_template("index.html")
 
 
 @app.route("/page2")
-def page2():
+def page2() -> str:
     return render_template("page2.html")
 
 
-def update_load():
+def update_load() -> None:
     with app.app_context():
         while True:
             time.sleep(5)
