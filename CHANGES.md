@@ -1,5 +1,9 @@
 # Turbo-Flask change log
 
+**Release 0.9.1** - 2026-12-29
+
+- Add type hints to code and examples ([commit](https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask.git/commit/95c66b19afb542c977e9a8fa5df65ffbff31bad8))
+
 **Release 0.9.0** - 2026-12-21
 
 - Upgrade to turbo.js 8.0.23 ([commit](https://code.miguelgrinberg.com/miguelgrinberg/turbo-flask.git/commit/51b0b5d402a026d1622edf333ea0acc9d86ee851))
